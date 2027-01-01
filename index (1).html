@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Database Engineering & Analytics Portfolio | Chabane Mohamed</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --card: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --accent-hover: #0369a1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    nav {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    /* Container */
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 4rem;
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 3rem 1rem 2.5rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 2.85rem);
+      font-weight: 800;
+      margin-bottom: 1rem;
+      color: var(--text);
+    }
+
+    .hero p {
+      max-width: 760px;
+      margin: 0 auto 0.75rem;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .hero .author {
+      font-size: 0.92rem;
+      color: var(--text);
+      margin-bottom: 2rem;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.55rem 1.05rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      transition: all 0.2s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: #f0f9ff;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      color: #ffffff;
+      border-color: var(--accent-hover);
+    }
+
+    /* Summary Stats */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin: 2rem 0 3.5rem;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      text-align: center;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    .stat-card .value {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .stat-card .label {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: 0.25rem;
+    }
+
+    /* Project Sections */
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2rem;
+      margin-bottom: 2.25rem;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    }
+
+    .project-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+    }
+
+    .badge-mysql { background: #e0f2fe; color: #0369a1; }
+    .badge-mongo { background: #d1fae5; color: #047857; }
+    .badge-neo4j { background: #ede9fe; color: #6d28d9; }
+    .badge-spark { background: #fef3c7; color: #b45309; }
+
+    .project-card h2 {
+      font-size: 1.6rem;
+      margin-bottom: 0.65rem;
+      color: var(--text);
+    }
+
+    .project-card > p {
+      color: var(--muted);
+      margin-bottom: 1.25rem;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .mini-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .mini-stat {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.9rem;
+    }
+
+    .mini-stat strong {
+      display: block;
+      font-size: 1.15rem;
+      color: var(--text);
+    }
+
+    .mini-stat span {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .project-card h3 {
+      font-size: 1.08rem;
+      margin: 1.25rem 0 0.75rem;
+      color: var(--text);
+    }
+
+    .project-card ul {
+      padding-left: 1.25rem;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+
+    .project-card li {
+      margin-bottom: 0.45rem;
+    }
+
+    code {
+      background: #f1f5f9;
+      color: #0f172a;
+      border: 1px solid #e2e8f0;
+      padding: 0.1rem 0.35rem;
+      border-radius: 4px;
+      font-size: 0.88em;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 0.75rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 0.65rem 0.85rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--card);
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    td {
+      color: var(--muted);
+    }
+
+    /* Chart image */
+    .chart-box {
+      margin-top: 1rem;
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 0.75rem;
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .chart-box img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 6px;
+      display: block;
+      margin: 0 auto;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      text-align: center;
+      padding: 2rem 1.5rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav>
+      <a href="#" class="brand">Chabane Mohamed | Data Portfolio</a>
+      <div class="nav-links">
+        <a href="#mysql">MySQL (Relational)</a>
+        <a href="#mongodb">MongoDB (Document)</a>
+        <a href="#neo4j">Neo4j (Graph)</a>
+        <a href="#spark">PySpark &amp; MapReduce</a>
+        <a href="https://github.com/chabane-mohamed09" target="_blank">GitHub ↗</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <h1>SQL, NoSQL &amp; Big Data Portfolio</h1>
+      <p>
+        Four end-to-end data engineering and analytical projects spanning
+        <strong>Relational (MySQL)</strong>, <strong>Document (MongoDB)</strong>,
+        <strong>Graph (Neo4j)</strong>, and <strong>Distributed Processing (PySpark &amp; MapReduce)</strong>.
+      </p>
+      <p class="author">
+        By <strong>Chabane Mohamed</strong> &nbsp;|&nbsp; 3rd Year Master's — Statistics &amp; Economic Foresight &nbsp;|&nbsp; ENSSEA
+      </p>
+      <div class="hero-buttons">
+        <a href="#mysql" class="btn">1. Chicago Analysis (MySQL)</a>
+        <a href="#mongodb" class="btn">2. Products Analysis (MongoDB)</a>
+        <a href="#neo4j" class="btn">3. Northwind Graph (Neo4j)</a>
+        <a href="#spark" class="btn btn-primary">4. Rotten Tomatoes (PySpark &amp; MapReduce)</a>
+      </div>
+    </section>
+
+    <!-- Overview Stats -->
+    <section class="summary-grid">
+      <div class="stat-card">
+        <div class="value">4</div>
+        <div class="label">Data &amp; DB Paradigms</div>
+      </div>
+      <div class="stat-card">
+        <div class="value">14+</div>
+        <div class="label">Cleaned Datasets / CSVs</div>
+      </div>
+      <div class="stat-card">
+        <div class="value">2.5M+</div>
+        <div class="label">Reviews Processed (Big Data)</div>
+      </div>
+      <div class="stat-card">
+        <div class="value">100%</div>
+        <div class="label">Reproducible on GitHub</div>
+      </div>
+    </section>
+
+    <!-- 1. MySQL Project -->
+    <section id="mysql" class="project-card">
+      <span class="project-badge badge-mysql">Relational Database • MySQL Workbench</span>
+      <h2>Chicago Data Analysis (SQL)</h2>
+      <p>
+        Data cleaning and relational SQL analysis across Crime, Public Schools, and Socioeconomic Census
+        datasets covering all 77 Chicago community areas.
+      </p>
+
+      <div class="actions">
+        <a href="https://github.com/chabane-mohamed09/chicago-sql-analysis" target="_blank" class="btn btn-primary">View GitHub Repo ↗</a>
+        <a href="#mysql" class="btn">SQL Script</a>
+        <a href="#mysql" class="btn">Cleaned Data</a>
+      </div>
+
+      <div class="mini-stats">
+        <div class="mini-stat"><strong>353</strong><span>Crimes Analyzed</span></div>
+        <div class="mini-stat"><strong>108</strong><span>Arrests Recorded</span></div>
+        <div class="mini-stat"><strong>50.15</strong><span>Avg. Safety Score</span></div>
+        <div class="mini-stat"><strong>77</strong><span>Community Areas</span></div>
+      </div>
+
+      <h3>Key Findings &amp; Top Community Areas</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Community Area</th>
+              <th>Crime Count</th>
+              <th>Per Capita Income ($)</th>
+              <th>Avg. Safety Score</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Austin</td><td>26</td><td>15,957</td><td>39.63</td></tr>
+            <tr><td>Humboldt Park</td><td>14</td><td>13,781</td><td>42.75</td></tr>
+            <tr><td>Englewood</td><td>13</td><td>11,888</td><td>34.36</td></tr>
+            <tr><td>Near North Side</td><td>12</td><td>88,669</td><td>61.00</td></tr>
+            <tr><td>Near West Side</td><td>12</td><td>44,689</td><td>49.00</td></tr>
+            <tr><td>West Town</td><td>11</td><td>43,198</td><td>63.77</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 2. MongoDB Project -->
+    <section id="mongodb" class="project-card">
+      <span class="project-badge badge-mongo">NoSQL Document Store • MongoDB &amp; mongosh</span>
+      <h2>MongoDB Products Analysis</h2>
+      <p>
+        Document-oriented database modeling, data cleaning, and multi-stage analytical querying executed
+        using <strong>MongoDB Compass</strong> and <strong>mongosh</strong> on JSON product collections.
+      </p>
+
+      <div class="actions">
+        <a href="https://github.com/chabane-mohamed09/mongodb-products-analysis" target="_blank" class="btn btn-primary">View GitHub Repo ↗</a>
+      </div>
+
+      <div class="mini-stats">
+        <div class="mini-stat"><strong>NoSQL</strong><span>Document Model</span></div>
+        <div class="mini-stat"><strong>JSON</strong><span>Flexible Schema</span></div>
+        <div class="mini-stat"><strong>Compass</strong><span>Visual Explorer</span></div>
+        <div class="mini-stat"><strong>mongosh</strong><span>Shell Queries</span></div>
+      </div>
+
+      <h3>Core Operations &amp; Techniques</h3>
+      <ul>
+        <li><strong>CRUD &amp; Filtering:</strong> Complex queries using comparison, logical, and array operators inside <code>mongosh</code>.</li>
+        <li><strong>Data Cleaning:</strong> Standardizing document structures, types, and nested fields before analysis.</li>
+        <li><strong>Aggregations:</strong> Grouping, sorting, projections, and summary metrics across product records.</li>
+      </ul>
+
+      <h3>Why Document Store Here?</h3>
+      <ul>
+        <li>Handles semi-structured and nested JSON product attributes natively without rigid schema migrations.</li>
+        <li>Enables rapid iterative exploration in <strong>MongoDB Compass</strong> alongside reproducible JS query scripts.</li>
+        <li>Ideal for e-commerce catalogs, varied product specs, and high-flexibility reporting.</li>
+      </ul>
+    </section>
+
+    <!-- 3. Neo4j Project -->
+    <section id="neo4j" class="project-card">
+      <span class="project-badge badge-neo4j">NoSQL Graph Database • Neo4j Desktop &amp; Cypher</span>
+      <h2>Neo4j Northwind Graph Analysis</h2>
+      <p>
+        Transforming the classic 11-table relational <strong>Northwind</strong> dataset into a unified
+        property graph using <strong>Neo4j Desktop 2.4.1</strong> and <strong>Cypher</strong>.
+      </p>
+
+      <div class="actions">
+        <a href="https://github.com/chabane-mohamed09/neo4j-northwind-analysis" target="_blank" class="btn btn-primary">View GitHub Repo ↗</a>
+      </div>
+
+      <div class="mini-stats">
+        <div class="mini-stat"><strong>830</strong><span>Order Nodes</span></div>
+        <div class="mini-stat"><strong>91</strong><span>Customers (89 Active)</span></div>
+        <div class="mini-stat"><strong>77</strong><span>Product Nodes</span></div>
+        <div class="mini-stat"><strong>11</strong><span>Cypher Queries &amp; CRUD</span></div>
+      </div>
+
+      <h3>Graph Schema (Verified Counts)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Node Label</th>
+              <th>Total</th>
+              <th>Node Label</th>
+              <th>Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>Order</code></td><td>830</td><td><code>Employee</code></td><td>9</td></tr>
+            <tr><td><code>Customer</code></td><td>91</td><td><code>Category</code></td><td>8</td></tr>
+            <tr><td><code>Product</code></td><td>77</td><td><code>Region</code></td><td>4</td></tr>
+            <tr><td><code>Territory</code></td><td>53</td><td><code>Shipper</code></td><td>3</td></tr>
+            <tr><td><code>Supplier</code></td><td>29</td><td></td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Cypher Highlights</h3>
+      <ul>
+        <li><strong>Full CRUD Lifecycle:</strong> <code>CREATE</code>, <code>MERGE</code> (no duplicates), <code>SET +=</code>, <code>REMOVE</code>, and <code>DETACH DELETE</code>.</li>
+        <li><strong>Filtering &amp; Pagination:</strong> <code>WHERE</code>, <code>IN</code>, <code>STARTS WITH</code>, <code>EXISTS {}</code>, <code>SKIP</code>, and <code>LIMIT</code>.</li>
+        <li><strong>Multi-Hop Pattern Matching:</strong> Traversed <code>(Customer)-[:PURCHASED]->(Order)-[:ORDERS]->(Product)</code> to extract 11 distinct products bought by <code>ALFKI</code>.</li>
+      </ul>
+    </section>
+
+    <!-- 4. PySpark & MapReduce Project -->
+    <section id="spark" class="project-card">
+      <span class="project-badge badge-spark">Big Data Pipeline • PySpark &amp; Hadoop MapReduce</span>
+      <h2>Rotten Tomatoes Movie Reviews Sentiment Analysis</h2>
+      <p>
+        End-to-end big data pipeline analyzing movie critic reviews from Rotten Tomatoes using
+        <strong>PySpark</strong>, parallel <strong>NLP</strong> preprocessing, and a
+        <strong>Hadoop MapReduce</strong> workflow with <strong>VADER</strong> sentiment analysis.
+      </p>
+
+      <div class="actions">
+        <a href="https://github.com/chabane-mohamed09/rotten-tomatoes-sentiment-analysis" target="_blank" class="btn btn-primary">View GitHub Repo ↗</a>
+        <a href="https://github.com/chabane-mohamed09/rotten-tomatoes-sentiment-analysis/blob/main/rotten_tomatoes_sentiment_analysis_report.pdf" target="_blank" class="btn">Read Full Report (PDF)</a>
+        <a href="https://github.com/chabane-mohamed09/rotten-tomatoes-sentiment-analysis/blob/main/mapper.py" target="_blank" class="btn">Mapper Script</a>
+        <a href="https://github.com/chabane-mohamed09/rotten-tomatoes-sentiment-analysis/blob/main/reducer.py" target="_blank" class="btn">Reducer Script</a>
+      </div>
+
+      <div class="mini-stats">
+        <div class="mini-stat"><strong>2,574,980</strong><span>Raw Reviews Ingested</span></div>
+        <div class="mini-stat"><strong>952,850</strong><span>Cleaned &amp; Merged Reviews</span></div>
+        <div class="mini-stat"><strong>53,897</strong><span>Unique Movies Analyzed</span></div>
+        <div class="mini-stat"><strong>-0.98 to +0.99</strong><span>Sentiment Score Range</span></div>
+      </div>
+
+      <h3>Pipeline Highlights</h3>
+      <ul>
+        <li><strong>Data Engineering (PySpark):</strong> Cleaned and joined raw critic review tables into a structured <code>952,850 × 8</code> dataset.</li>
+        <li><strong>Distributed NLP &amp; MapReduce:</strong> Executed Hadoop Streaming using <code>mapper.py</code> (NLTK VADER scoring) and <code>reducer.py</code> (per-movie average sentiment aggregation).</li>
+        <li><strong>Visualization:</strong> Generated a sentiment distribution histogram covering 53,897 unique movie entries.</li>
+      </ul>
+
+      <h3>Sentiment Distribution</h3>
+      <div class="chart-box">
+        <img
+          src="https://raw.githubusercontent.com/chabane-mohamed09/rotten-tomatoes-sentiment-analysis/main/distribution_of_review_scores.png"
+          alt="Distribution of Review Scores"
+        />
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Created by <a href="https://github.com/chabane-mohamed09" target="_blank">Chabane Mohamed (chabane-mohamed09)</a>
+    • ENSSEA • SQL, NoSQL &amp; Big Data Portfolio
+  </footer>
+
+</body>
+</html>
